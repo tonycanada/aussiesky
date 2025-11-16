@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="favicon.svg">
+  <title>Sky Rush — Sunset Neon Game Studio</title>
+  <meta name="description" content="Sky Rush is a playful, responsive game site with a fast canvas runner.">
+  <meta property="og:title" content="Sky Rush — Sunset Neon Game Studio">
+  <meta property="og:description" content="Sky Rush is a playful, responsive game site with a fast canvas runner.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://placeholder.local/">
+  <meta name="theme-color" content="#0b3d4e">
+  
+  <!-- Preload background images -->
+  <link rel="preload" as="image" href="https://github.com/bextussusa/images/blob/main/skycrown/mob.png?raw=true" media="(max-width: 1024px)">
+  <link rel="preload" as="image" href="https://github.com/bextussusa/images/blob/main/skycrown/lap.png?raw=true" media="(min-width: 1025px)">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- Load your global styles first -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Now define your page-specific background LAST -->
+  <style>
+    html {
+      overflow-y: scroll;
+      scroll-behavior: smooth;
+      height: 100%;
+    }
+    
+    body {
+      margin: 0;
+      min-height: 150vh;
+      display: flex;
+      flex-direction: column;
+      background: url("https://github.com/bextussusa/images/blob/main/skycrown/mob.png?raw=true") no-repeat center top;
+      background-size: 70% auto;
+      background-color: #0a0a0a;
+    }
+    /* Extra Small Mobile (max 375px) - iPhone SE, small phones */
+    @media (max-width: 375px) {
+      body {
+        background-image: url("https://github.com/bextussusa/images/blob/main/skycrown/mob.png?raw=true");
+        background-position: center top;
+        background-size: 75% auto;
+        min-height: 160vh;
+      }
+    }
+    /* Small Mobile (376px – 480px) - iPhone 12/13/14 */
+    @media (min-width: 376px) and (max-width: 480px) {
+      body {
+        background-image: url("https://github.com/bextussusa/images/blob/main/skycrown/mob.png?raw=true");
+        background-position: center top;
+        background-size: 70% auto;
+        min-height: 160vh;
+      }
+    }
+    /* Medium Mobile (481px – 600px) - Large phones */
+    @media (min-width: 481px) and (max-width: 600px) {
+      body {
+        background-image: url("https://github.com/bextussusa/images/blob/main/skycrown/mob.png?raw=true");
+        background-position: center top;
+        background-size: 65% auto;
+        min-height: 150vh;
+      }
+    }
+    /* Tablet Portrait (601px – 768px) */
+    @media (min-width: 601px) and (max-width: 768px) {
+      body {
+        background-image: url("https://github.com/bextussusa/images/blob/main/skycrown/mob.png?raw=true");
+        background-position: center top;
+        background-size: 60% auto;
+        min-height: 140vh;
+      }
+    }
+    /* Tablet Landscape (769px – 1024px) */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      body {
+        background-image: url("https://github.com/bextussusa/images/blob/main/skycrown/mob.png?raw=true");
+        background-position: center top;
+        background-size: 55% auto;
+        min-height: 130vh;
+      }
+    }
+    /* Small Desktop (1025px – 1366px) */
+    @media (min-width: 1025px) and (max-width: 1366px) {
+      body {
+        background-image: url("https://github.com/bextussusa/images/blob/main/skycrown/lap.png?raw=true");
+        background-position: center top;
+        background-size: 70% auto;
+        min-height: 130vh;
+      }
+    }
+    /* Medium Desktop (1367px – 1920px) */
+    @media (min-width: 1367px) and (max-width: 1920px) {
+      body {
+        background-image: url("https://github.com/bextussusa/images/blob/main/skycrown/lap.png?raw=true");
+        background-position: center top;
+        background-size: 65% auto;
+        min-height: 130vh;
+      }
+    }
+    /* Large Desktop (above 1920px) */
+    @media (min-width: 1921px) {
+      body {
+        background-image: url("https://github.com/bextussusa/images/blob/main/skycrown/lap.png?raw=true");
+        background-position: center top;
+        background-size: 60% auto;
+        min-height: 130vh;
+      }
+    }
+
+    /* Hide navbar on mobile */
+    .nav {
+      display: none;
+    }
+    
+    /* Show navbar only on desktop (769px and above) */
+    @media (min-width: 769px) {
+      .nav {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(11, 61, 78, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        padding: 1rem 0;
+      }
+      
+      .nav .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: white;
+        font-weight: 600;
+        font-size: 1.25rem;
+      }
+      
+      .logo img {
+        width: 32px;
+        height: 32px;
+      }
+      
+      .menu {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+      }
+      
+      .menu a {
+        color: white;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        transition: background 0.2s ease;
+        font-size: 1rem;
+      }
+      
+      .menu a:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      
+      .right {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+    }
+    
+    /* Hero and Footer positioning */
+    .hero {
+      padding-top: 2rem;
+      flex: 1;
+    }
+    
+    .footer {
+      margin-top: auto;
+      padding: 2rem 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+  </style>
+  <script defer src="assets/js/main.js"></script>
+
+  <!-- FIX: Hide content until modal loads -->
+  <style>
+    body { visibility: hidden; opacity: 0; transition: opacity 0.3s ease; }
+    body.loaded { visibility: visible; opacity: 1; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="index.html" aria-label="Home">
+        <img src="assets/img/logo.svg" alt="Sky Rush icon">
+        <span>Sky Rush</span>
+      </a>
+      <div class="menu" data-nav-menu>
+        <a href="index.html">Home</a>
+        <a href="game.html">Play Game</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="right">
+        <a class="btn" href="game.html">Play</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <a class="btn" href="index.html">Back to site</a>
+    </div>
+  </header>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© 2025 Sky Rush. All rights reserved.</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span class="badge">Responsive • Sky-gate</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FIX: Show content after everything loads -->
+  <script>
+    window.addEventListener('load', function() {
+      setTimeout(function() { document.body.classList.add('loaded'); }, 150);
+    });
+    // Fallback
+    setTimeout(function() { document.body.classList.add('loaded'); }, 2000);
+  </script>
+</body>
+</html>
